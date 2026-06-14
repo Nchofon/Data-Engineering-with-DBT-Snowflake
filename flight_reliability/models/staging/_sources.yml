@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bts
+    description: BTS Marketing Carrier On-Time Performance data loaded via Python ingest.
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'FLIGHT_RELIABILITY') }}"
+    schema: RAW
+    tables:
+      - name: bts_flight_performance
+        identifier: BTS_FLIGHT_PERFORMANCE
+        description: Monthly flight-level on-time performance records.
+        loaded_at_field: loaded_at
