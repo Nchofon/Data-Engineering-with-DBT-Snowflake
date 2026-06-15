@@ -9,5 +9,5 @@ flight_reliability:
       role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
       database: "{{ env_var('SNOWFLAKE_DATABASE', 'FLIGHT_RELIABILITY') }}"
       warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'DBT_WH') }}"
-      schema: SILVER
+      schema: dev
       threads: 4
