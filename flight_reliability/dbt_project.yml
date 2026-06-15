@@ -34,6 +34,17 @@ models:
     staging:
       +schema: silver
       +materialized: view
+    intermediate:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      dimensions:
+        +materialized: table
+      facts:
+        +materialized: table
+      analytics:
+        +materialized: table
 
 vars:
   flight_start_date: "2023-01-01"
