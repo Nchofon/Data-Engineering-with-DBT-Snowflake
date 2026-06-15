@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_bts__flights
+    description: Cleaned flight-level BTS records with typed columns; cancelled/diverted rows removed.
+    columns:
+      - name: flight_date
+        description: Calendar date of the flight.
+        tests:
+          - not_null
+      - name: reporting_airline
+        tests:
+          - not_null
+      - name: origin_airport_code
+        tests:
+          - not_null
+      - name: dest_airport_code
+        tests:
+          - not_null
+
+  - name: stg_bts__airlines
+    description: Distinct airline codes from staging flights.
+    columns:
+      - name: reporting_airline
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_bts__airports
+    description: Distinct airport codes from staging flights.
+    columns:
+      - name: airport_code
+        tests:
+          - not_null
+          - unique

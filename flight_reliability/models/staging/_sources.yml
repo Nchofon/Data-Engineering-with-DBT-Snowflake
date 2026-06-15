@@ -9,4 +9,8 @@ sources:
       - name: bts_flight_performance
         identifier: BTS_FLIGHT_PERFORMANCE
         description: Monthly flight-level on-time performance records.
-        loaded_at_field: loaded_at
+        config:
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 30, period: day}
+          loaded_at_field: loaded_at
