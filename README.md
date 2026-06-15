@@ -312,6 +312,6 @@ cd flight_reliability && dbt test
 - Workflow orchestration wrapping ingest + dbt
 - Data observability and anomaly monitoring
 
-## License
+## Related certification. 
 
-MIT — course lineage from [LinkedIn Learning dbt course](https://github.com/LinkedInLearning/data-engineering-with-data-build-tool-dbt-4458303).
+[Data Engineering with DBT]([https://github.com/LinkedInLearning/data-engineering-with-data-build-tool-dbt-4458303](https://www.linkedin.com/learning/certificates/7849dee9c0bd8bcb4ce4a625eff304d9598dca700ce26214ba54984b9473c2a7?u=42257553)).
