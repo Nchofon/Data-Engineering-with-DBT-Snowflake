@@ -25,4 +25,6 @@ Full setup, architecture, and portfolio context: **[../README.md](../README.md)*
 | `tests/` | — | Custom singular data quality tests |
 | `analyses/` | — | Sample insight queries |
 
-Built objects land in `SILVER_SILVER` (staging/intermediate) and `SILVER_GOLD` (marts) by default.
+Built objects land in `SILVER` (staging/intermediate) and `GOLD` (marts).
+
+Use **dbt Core 1.x** from the repo `.venv` for `dbt build` and `dbt docs generate` (dbt Fusion 2.0 does not support `docs generate`).
