@@ -11,6 +11,7 @@
 --     select * from {{ ref('int_flight_events') }}
 
 -- ),
+
 with events as (
 
     select * from {{ ref('int_flight_events') }}
