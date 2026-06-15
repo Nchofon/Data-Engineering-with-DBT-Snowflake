@@ -1,0 +1,11 @@
+.env
+profiles.yml
+INTERVIEW_PREP.md
+data/
+*.csv
+*.zip
+.venv/
+flight_reliability/target/
+flight_reliability/dbt_packages/
+flight_reliability/logs/
+dbt.log

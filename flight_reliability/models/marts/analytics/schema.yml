@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: mart_carrier_reliability
+    description: Monthly airline reliability KPIs.
+    columns:
+      - name: reporting_airline
+        tests:
+          - not_null
+      - name: on_time_departure_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between 0 and 1"
+      - name: on_time_arrival_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between 0 and 1"
+
+  - name: mart_route_reliability
+    description: Monthly route-level reliability and delay cause shares.
+    columns:
+      - name: route_key
+        tests:
+          - not_null
+      - name: on_time_arrival_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between 0 and 1"
+
+  - name: mart_airport_operations
+    description: Monthly departure performance by origin airport.
+    columns:
+      - name: origin_airport_code
+        tests:
+          - not_null
+      - name: on_time_departure_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "between 0 and 1"

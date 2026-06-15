@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_flight_events
+    description: >
+      Flight events at one-row-per-flight grain with delay flags,
+      route keys, and primary delay cause.
+    columns:
+      - name: flight_event_id
+        description: Surrogate key for a unique flight event.
+        tests:
+          - not_null
+          - unique
+      - name: route_key
+        description: Origin-destination route identifier.
+        tests:
+          - not_null
+      - name: is_delayed_departure
+        description: True when departure delay exceeds 15 minutes.
+      - name: is_delayed_arrival
+        description: True when arrival delay exceeds 15 minutes.
+      - name: primary_delay_cause
+        description: Dominant reported delay cause for the flight.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['weather', 'nas', 'late_aircraft', 'carrier', 'none']

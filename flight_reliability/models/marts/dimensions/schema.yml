@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar dimension for flight performance facts.
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - unique
+      - name: date_day
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_airline
+    description: Airline dimension keyed by reporting airline code.
+    columns:
+      - name: airline_key
+        tests:
+          - not_null
+          - unique
+      - name: reporting_airline
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_airport
+    description: Airport dimension keyed by IATA airport code.
+    columns:
+      - name: airport_key
+        tests:
+          - not_null
+          - unique
+      - name: airport_code
+        tests:
+          - not_null
+          - unique
